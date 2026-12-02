@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <link rel="shortcut icon" href="../img/favicon.ico" />
-    <title>Tools - Zen Cage 1.0.0 for Blender</title>
+    <title>Tools - Zen Cage 1.0.3 for Blender</title>
     <link rel="stylesheet" href="../css/theme.css" />
     <link rel="stylesheet" href="../css/theme_extra.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
@@ -34,7 +34,7 @@
     <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
     <div class="wy-side-scroll">
       <div class="wy-side-nav-search">
-          <a href=".." class="icon icon-home"> Zen Cage 1.0.0 for Blender
+          <a href=".." class="icon icon-home"> Zen Cage 1.0.3 for Blender
         </a>
       </div>
 
@@ -49,6 +49,18 @@
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Tools</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#align-to-active-object">Align To Active Object</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#align-origin-to-geometry">Align Origin to Geometry</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#apply-zencage-arrays">Apply ZenCage Arrays</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#select-top-level-parents">Select Top Level Parents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cage-from-mesh-selection">Cage From Mesh Selection</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cage-to-object">Cage To Object</a>
+    </li>
     </ul>
                   </li>
               </ul>
@@ -87,7 +99,7 @@
     <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
       <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
           <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="..">Zen Cage 1.0.0 for Blender</a>
+          <a href="..">Zen Cage 1.0.3 for Blender</a>
         
       </nav>
       <div class="wy-nav-content">
@@ -104,7 +116,115 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
             <div class="section" itemprop="articleBody">
               
-                <h1 id="tools">Tools<a class="headerlink" href="#tools" title="Permanent link"></a></h1>
+                <h1 id="zen-cage-tools">Zen Cage Tools<a class="headerlink" href="#zen-cage-tools" title="Permanent link"></a></h1>
+<p>The <strong>Zen Cage Tools</strong> panel contains operators that assist with setting up objects, their origins, and other helpful utilities.</p>
+<p>You can find the tools in the <strong>N-panel</strong>, inside the <strong>Zen Cage Tools</strong> subpanel.</p>
+<p><a class="glightbox" href="../img/screen/panel_zen_cage_tools.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Panel Zen Cage Tools" src="../img/screen/panel_zen_cage_tools.png" /></a></p>
+<hr />
+<h2 id="align-to-active-object">Align To Active Object<a class="headerlink" href="#align-to-active-object" title="Permanent link"></a></h2>
+<p>Aligns selected objects to the active object.</p>
+<p>Select multiple objects and run the operator.<br />
+All selected non-active objects will have their transformation matched to the active object.</p>
+<p>In the settings, you can choose which type of transformation to apply.<br />
+By holding <strong>Shift</strong>, you can select multiple transformation types at once.</p>
+<p><a class="glightbox" href="../img/screen/op_panel_align_to_active_object.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/op_panel_align_to_active_object.png" /></a></p>
+<ul>
+<li>
+<p><strong>Align Components</strong> — Choose which transformation components to align:</p>
+<ul>
+<li><strong>Location</strong> — Align based on object position.</li>
+<li><strong>Rotation</strong> — Align based on object orientation.</li>
+<li><strong>Scale</strong> — Align based on object scale.</li>
+</ul>
+</li>
+<li>
+<p><strong>Align Axis</strong> — Choose one or more axes along which to perform the alignment:</p>
+<ul>
+<li><strong>X</strong> — X axis.</li>
+<li><strong>Y</strong> — Y axis.</li>
+<li><strong>Z</strong> — Z axis.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="align-origin-to-geometry">Align Origin to Geometry<a class="headerlink" href="#align-origin-to-geometry" title="Permanent link"></a></h2>
+<p>Align object Origin to geometry.</p>
+<p>This tool analyzes the object&rsquo;s geometry to determine the most suitable origin position and axis alignment.</p>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="glightbox" href="../img/screen/op_example_align_origin_to_geometry_source.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/op_example_align_origin_to_geometry_source.png" /></a></td>
+<td><a class="glightbox" href="../img/screen/op_example_align_origin_to_geometry_result.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/op_example_align_origin_to_geometry_result.png" /></a></td>
+</tr>
+</tbody>
+</table>
+<p><a class="glightbox" href="../img/screen/op_panel_align_origin_to_geometry.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="" src="../img/screen/op_panel_align_origin_to_geometry.png" /></a></p>
+<ul>
+<li><strong>Scale Handling</strong> — Defines how object scale is treated before applying PCA (Principal Component Analysis):<ul>
+<li><strong>Apply Scale</strong> — Applies the object&rsquo;s scale before running PCA.</li>
+<li><strong>Remove Scale</strong> — Resets scale to 1.0 without applying any transformation.</li>
+<li><strong>Skip Objects</strong> — Skips objects that are not uniformly scaled.</li>
+</ul>
+</li>
+<li><strong>Move Origin to Geometry Center</strong> — Move origin to the center of geometry instead of keeping at object origin.</li>
+<li><strong>Flip Primary Axis</strong> - Flip the Up Axis (180 degrees).</li>
+<li>
+<p><strong>Primary Axis (Longest)</strong> — Sets the axis aligned with the object&rsquo;s longest dimension (1st PCA component).<br />
+  This axis defines the main orientation direction.</p>
+<ul>
+<li><strong>Auto</strong> — Automatically selects the longest axis based on object shape (using PCA).</li>
+<li><strong>X Axis</strong> — Use the object&rsquo;s local X axis as the primary orientation axis.</li>
+<li><strong>Y Axis</strong> — Use the object&rsquo;s local Y axis as the primary orientation axis.</li>
+<li><strong>Z Axis</strong> — Use the object&rsquo;s local Z axis as the primary orientation axis.</li>
+</ul>
+</li>
+<li>
+<p><strong>Secondary Axis (Middle)</strong> — Sets the axis aligned with the object&rsquo;s second longest dimension (2nd PCA component).<br />
+  This axis is used to determine the object&rsquo;s forward direction.</p>
+<ul>
+<li><strong>Auto</strong> — Automatically selects the middle axis based on object shape (using PCA).</li>
+<li><strong>X Axis</strong> — Use the object&rsquo;s local X axis as the secondary orientation axis.</li>
+<li><strong>Y Axis</strong> — Use the object&rsquo;s local Y axis as the secondary orientation axis.</li>
+<li><strong>Z Axis</strong> — Use the object&rsquo;s local Z axis as the secondary orientation axis.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="apply-zencage-arrays">Apply ZenCage Arrays<a class="headerlink" href="#apply-zencage-arrays" title="Permanent link"></a></h2>
+<p>Converts an object with modifiers created using <a href="../array/">Array</a> into a set of instanced objects.<br />
+This operator has no settings — simply confirm the conversion in the dialog box.</p>
+<hr />
+<h2 id="select-top-level-parents">Select Top Level Parents<a class="headerlink" href="#select-top-level-parents" title="Permanent link"></a></h2>
+<p>Select top-level parents of the selected objects.</p>
+<p>A convenient tool for locating the topmost parent in a hierarchy.</p>
+<p>Select any object in the scene and run the operator — the highest-level parent will be selected automatically.<br />
+Supports multiple selected hierarchies at once.</p>
+<p>If any hidden objects are found in a hierarchy, a warning will be displayed.</p>
+<hr />
+<h2 id="cage-from-mesh-selection">Cage From Mesh Selection<a class="headerlink" href="#cage-from-mesh-selection" title="Permanent link"></a></h2>
+<p>Create Zen Transform Cage from edit mesh selection.</p>
+<p>Use this operator when you need to create a cage from the selected mesh elements in Edit Mode.  </p>
+<p>For example, you can create a cage from a single room inside a house model to arrange furniture,<br />
+or along a robot’s arm to fit parts precisely.</p>
+<p>In Edit Mesh mode, the operator is located in the <strong>Mesh</strong> menu.</p>
+<p><a class="glightbox" href="../img/screen/op_location_cage_from%20_mesh_selection.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Cage From Mesh Selection Panel" src="../img/screen/op_location_cage_from%20_mesh_selection.png" /></a></p>
+<hr />
+<h2 id="cage-to-object">Cage To Object<a class="headerlink" href="#cage-to-object" title="Permanent link"></a></h2>
+<p>Store cage as object with the same dimensions.</p>
+<p>Alongside using <a href="../cage_gizmo/#cage-presets">cage presets</a>, you can create a special object that matches the size and transformation of the cage.<br />
+This provides a more visual reference, and you can create a new cage from this object at any time.  </p>
+<p>Simply select the object and disable <strong>Lock</strong> (<a href="../cage_gizmo/#locked">see details</a>).</p>
+<p><a class="glightbox" href="../img/screen/op_cage_to_object.png" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Alt text" src="../img/screen/op_cage_to_object.png" /></a></p>
+<ul>
+<li><strong>Object Type</strong> - Type of the created object: Mesh or Empty.</li>
+<li><strong>Object Name</strong> - Name of the created object.</li>
+</ul>
               
             </div>
           </div><footer>
